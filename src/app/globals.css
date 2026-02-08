@@ -1,26 +1,169 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-cream: #FAF7F2;
+  --color-cream-dark: #F0EBE3;
+  --color-warm-50: #F9F7F5;
+  --color-warm-100: #F0ECE6;
+  --color-warm-200: #E0D9D0;
+  --color-warm-300: #C4BAB0;
+  --color-warm-400: #A89E94;
+  --color-warm-500: #8C8278;
+  --color-warm-600: #6B6560;
+  --color-warm-700: #4A4540;
+  --color-warm-800: #2E2A26;
+  --color-warm-900: #1A1814;
+  --color-accent: #C07850;
+  --color-accent-hover: #A86840;
+  --color-sage: #7D8B75;
+  --color-sage-hover: #6B7965;
+  --color-dark-bg: #302C28;
+  --color-dark-surface: #3B3632;
+  --color-dark-border: #524C46;
+  --color-dark-text: #F0E8DE;
+  --color-dark-muted: #B0A89C;
+  --font-serif: var(--font-lora);
+  --font-sans: var(--font-inter);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Prose styling for blog posts */
+.prose {
+  --prose-body: var(--color-warm-700);
+  --prose-headings: var(--color-warm-900);
+  --prose-links: var(--color-accent);
+  --prose-bold: var(--color-warm-800);
+  --prose-quotes: var(--color-warm-600);
+  --prose-code: var(--color-accent);
+  line-height: 1.8;
+  font-size: 1.125rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.prose h1, .prose h2, .prose h3, .prose h4 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--prose-headings);
+  margin-top: 2em;
+  margin-bottom: 0.75em;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.prose h1 { font-size: 2.25rem; }
+.prose h2 { font-size: 1.75rem; }
+.prose h3 { font-size: 1.375rem; }
+
+.prose p {
+  color: var(--prose-body);
+  margin-bottom: 1.5em;
+}
+
+.prose a {
+  color: var(--prose-links);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s;
+}
+
+.prose a:hover {
+  color: var(--color-accent-hover);
+}
+
+.prose blockquote {
+  border-left: 3px solid var(--color-accent);
+  padding-left: 1.25em;
+  color: var(--prose-quotes);
+  font-style: italic;
+  margin: 1.5em 0;
+}
+
+.prose ul, .prose ol {
+  padding-left: 1.5em;
+  margin-bottom: 1.5em;
+}
+
+.prose li {
+  margin-bottom: 0.5em;
+  color: var(--prose-body);
+}
+
+.prose code {
+  color: var(--prose-code);
+  background: var(--color-warm-100);
+  padding: 0.15em 0.4em;
+  border-radius: 0.25rem;
+  font-size: 0.9em;
+}
+
+.prose pre {
+  background: var(--color-warm-900);
+  color: var(--color-warm-100);
+  padding: 1.25rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  margin: 1.5em 0;
+}
+
+.prose pre code {
+  background: none;
+  color: inherit;
+  padding: 0;
+}
+
+.prose hr {
+  border-color: var(--color-warm-200);
+  margin: 2em 0;
+}
+
+.prose strong {
+  color: var(--prose-bold);
+  font-weight: 600;
+}
+
+.prose img {
+  border-radius: 0.5rem;
+  margin: 1.5em 0;
+}
+
+/* Dark mode prose overrides */
+:where(.dark, .dark *) .prose {
+  --prose-body: var(--color-dark-text);
+  --prose-headings: #F5EDE3;
+  --prose-links: #D4956F;
+  --prose-bold: #F0E6DA;
+  --prose-quotes: var(--color-dark-muted);
+  --prose-code: #D4956F;
+}
+
+:where(.dark, .dark *) .prose code {
+  background: var(--color-dark-surface);
+}
+
+:where(.dark, .dark *) .prose pre {
+  background: #282420;
+}
+
+:where(.dark, .dark *) .prose hr {
+  border-color: var(--color-dark-border);
+}
+
+/* Smooth page transitions */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* Scroll-triggered animation helper */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
